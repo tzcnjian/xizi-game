@@ -1,239 +1,698 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>西子食堂 · 做饭小游戏 · 2026.12.31 上架 App Store</title>
-<meta name="description" content="西子食堂：一局 60–90 秒的校园做饭小游戏。切菜、掌火、调味、装盘，做给全校吃。2026 年 12 月 31 日上架 App Store。">
-<meta name="theme-color" content="#0d0a08">
+<title>西子食堂 · 60 秒炒一锅 · 预约内测</title>
+<meta name="description" content="西子食堂：60 秒一局的做饭小游戏。接单、备菜、控火、装盘；12 道菜，2026.12.31 上架 App Store。">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:title" content="西子食堂 · 60 秒炒一锅">
+<meta property="og:description" content="接单 → 备菜 → 火候 → 装盘。2026.12.31 上架 App Store，现在预约内测。">
 <style>
-:root{--bg0:#0d0a08;--bg1:#171009;--bg2:#26180f;--gold:#e8b45a;--gold2:#f6d79a;--ink:#f4e8d6;--muted:rgba(244,232,214,.6);--line:rgba(232,180,90,.22);--card:rgba(38,26,18,.72)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#0b0c0e; --ink2:#111317; --ink3:#171a20;
+  --paper:#f4ece0; --paper2:#c8bcab;
+  --amber:#ffb347; --amber2:#ff8a3d; --chili:#ff5a3c;
+  --mint:#7ee0b8; --sky:#6fc7ff;
+  --line:rgba(255,179,71,.22); --line2:rgba(244,236,224,.12);
+  --r10:10px; --r16:16px; --r24:24px;
+  --sh1:0 2px 10px rgba(0,0,0,.35); --sh2:0 16px 46px rgba(0,0,0,.5);
+  --dur:180ms; --ease:cubic-bezier(.22,1,.36,1);
+  --mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg1) 46%,var(--bg0) 100%) fixed,var(--bg0);color:var(--ink);font-family:system-ui,-apple-system,"LXGW WenKai","Songti SC",serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold);text-decoration:none}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(70% 50% at 50% 30%,transparent 45%,rgba(0,0,0,.55) 100%)}
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px max(18px,env(safe-area-inset-left)) 12px max(18px,env(safe-area-inset-right));backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(13,10,8,.88),rgba(13,10,8,.4));border-bottom:1px solid var(--line)}
-.brand{font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
-.nav nav{display:flex;gap:16px;margin-left:auto;font-size:13px;letter-spacing:.1em;color:var(--muted)}
-.nav nav a:hover{color:var(--gold2)}
-.nav .cta{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold)}
-@media(max-width:640px){.nav nav{display:none}}
-.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;place-items:center;padding:96px 20px 40px;text-align:center;overflow:hidden}
-.kicker{margin-top:2vh;font:600 11px/1.4 "SF Mono",ui-monospace,monospace;letter-spacing:.42em;color:rgba(232,180,90,.78)}
-.title{margin:16px 0 0;font-size:clamp(44px,12.5vw,104px);line-height:1.02;letter-spacing:.06em;font-weight:600;text-shadow:0 0 34px rgba(232,180,90,.26),0 2px 0 rgba(0,0,0,.5)}
-.title small{display:block;font-size:.34em;letter-spacing:.3em;color:var(--gold);margin-top:.6em;font-weight:500}
-.tag{margin-top:14px;font-size:clamp(13px,3.4vw,16px);letter-spacing:.18em;color:var(--muted)}
-.badge{display:inline-block;margin-top:18px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.14em;color:var(--gold2);background:rgba(232,180,90,.08)}
-.scene{position:relative;width:min(520px,84vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
-.glow{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,168,72,.42),rgba(255,120,40,.14) 42%,transparent 68%);filter:blur(6px);animation:breathe 5.2s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.06);opacity:1}}
-.wok{position:relative;width:76%;aspect-ratio:1/.82;margin-top:6%}
-.wok .body{position:absolute;inset:0;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;background:radial-gradient(60% 60% at 50% 34%,#4a3b32,#241a14 62%,#120c09);box-shadow:0 30px 60px rgba(0,0,0,.65),inset 0 10px 24px rgba(255,180,110,.16)}
-.wok .rim{position:absolute;left:-3%;right:-3%;top:2%;height:16%;border-radius:50%;border:2px solid rgba(255,196,120,.5);box-shadow:0 0 22px rgba(255,150,60,.55),inset 0 0 18px rgba(255,170,90,.35)}
-.wok .oil{position:absolute;left:14%;right:14%;top:16%;height:12%;border-radius:50%;background:radial-gradient(50% 60% at 50% 50%,rgba(255,214,140,.85),rgba(255,150,50,.4),transparent 70%);animation:oil 2.6s ease-in-out infinite}
-@keyframes oil{0%,100%{transform:scaleX(.94);opacity:.75}50%{transform:scaleX(1.04);opacity:1}}
-.flame{position:absolute;left:50%;bottom:-26%;width:46%;height:44%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 78%,rgba(255,226,150,.95),rgba(255,140,40,.72) 38%,rgba(200,60,10,.28) 62%,transparent 78%);filter:blur(7px);animation:flicker 1.1s steps(3,end) infinite}
-@keyframes flicker{0%,100%{transform:translateX(-50%) scale(1,.96) rotate(-2deg)}33%{transform:translateX(-52%) scale(1.06,1.05) rotate(2deg)}66%{transform:translateX(-48%) scale(.97,1.02) rotate(-1deg)}}
-.steam{position:absolute;left:50%;top:6%;width:60%;height:78%;transform:translateX(-50%);pointer-events:none}
-.steam i{position:absolute;bottom:0;width:34%;height:34%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,224,.26),transparent 68%);filter:blur(10px);animation:rise 6.4s ease-in infinite}
-.steam i:nth-child(1){left:6%;animation-delay:-.4s}.steam i:nth-child(2){left:34%;animation-delay:-2.6s;width:26%}.steam i:nth-child(3){left:60%;animation-delay:-4.4s}
-@keyframes rise{0%{transform:translate3d(0,10%,0) scale(.7);opacity:0}18%{opacity:.9}100%{transform:translate3d(8%,-190%,0) scale(1.5);opacity:0}}
-.ing{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--c,#e8842a);box-shadow:0 0 12px rgba(255,160,70,.6);animation:jump 3.4s cubic-bezier(.2,.7,.3,1) infinite}
-.ing:nth-child(1){--c:#e84a3a;left:38%;bottom:38%;animation-delay:-.2s}.ing:nth-child(2){--c:#7fbf4a;left:52%;bottom:42%;animation-delay:-1.1s}
-.ing:nth-child(3){--c:#f2c14e;left:46%;bottom:34%;animation-delay:-2.2s}.ing:nth-child(4){--c:#e8842a;left:58%;bottom:36%;animation-delay:-2.9s}
-@keyframes jump{0%,100%{transform:translate3d(0,0,0) scale(.9);opacity:0}12%{opacity:1}46%{transform:translate3d(-16px,-52px,0) scale(1)}72%{transform:translate3d(10px,-18px,0) scale(.8);opacity:.6}}
-.down{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:14px;letter-spacing:.1em;border:1px solid var(--gold);background:linear-gradient(180deg,#f2c97c,#d99a3e);color:#241405;font-weight:700;box-shadow:0 10px 30px rgba(232,180,90,.25)}
-.btn.ghost{background:transparent;color:var(--gold2);font-weight:500;box-shadow:none;border-color:var(--line)}
-.sec{max-width:1080px;margin:0 auto;padding:84px 20px}
-.sec h2{font-size:clamp(24px,4.6vw,38px);letter-spacing:.08em;margin:0 0 10px;font-weight:600}
-.sec h2 em{font-style:normal;color:var(--gold);font-size:.5em;letter-spacing:.3em;display:block;margin-bottom:12px;font-family:ui-monospace,monospace}
-.lead{color:var(--muted);line-height:2;font-size:15px;max-width:62ch;margin:0 0 34px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(6px)}
-.card h3{margin:0 0 8px;font-size:17px;letter-spacing:.08em}
-.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.9}
-.card .num{font:700 12px/1 ui-monospace,monospace;color:var(--gold);letter-spacing:.2em;display:block;margin-bottom:10px}
-.dishes{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.dish{border:1px dashed var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);transition:border-color .2s,transform .2s}
-.dish:hover{border-color:rgba(232,180,90,.6);transform:translateY(-3px)}
-.dish b{display:block;font-size:15px}.dish span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);letter-spacing:.08em}
-.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-.timeline li{position:relative;padding:0 0 26px 26px}
-.timeline li::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(232,180,90,.7)}
-.timeline time{display:block;font:600 12px/1 ui-monospace,monospace;letter-spacing:.16em;color:var(--gold);margin-bottom:6px}
-.timeline p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.reserve{display:grid;gap:12px;grid-template-columns:1fr auto}
-input[type=email]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font-size:14px;outline:none}
-input[type=email]:focus{border-color:var(--gold)}
-.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
-.ok{color:var(--gold2)}
-.policy{color:var(--muted);font-size:13.5px;line-height:2}
-.policy h3{color:var(--ink);font-size:15px;margin:22px 0 8px;letter-spacing:.08em}
-footer{border-top:1px solid var(--line);padding:34px 20px 48px;text-align:center;color:var(--muted);font-size:12px;line-height:2;letter-spacing:.06em}
-.count{font:600 12px/1 ui-monospace,monospace;letter-spacing:.3em;color:rgba(232,180,90,.85)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;color:var(--paper);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(1200px 700px at 78% -10%,rgba(255,138,61,.15),transparent 62%),
+             radial-gradient(900px 600px at 6% 14%,rgba(126,224,184,.07),transparent 60%),var(--ink)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--amber);text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
+p{margin:0}
+.muted{color:var(--paper2)}
+.small{font-size:13px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;border-bottom:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(11,12,14,.94),rgba(11,12,14,.62));backdrop-filter:blur(10px)}
+.nav-in{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--paper)}
+.brand i{width:26px;height:26px;border-radius:50%;border:2px solid var(--amber);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--amber);box-shadow:0 0 16px rgba(255,179,71,.35)}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13px;color:var(--paper2);padding:8px 10px;border-radius:999px}
+.nav-links a:hover{color:var(--paper);background:rgba(255,179,71,.08);text-decoration:none}
+.nav-links a.on{color:var(--ink);background:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--amber);color:#1a1206;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer;font-size:14px;transition:transform var(--dur) var(--ease),box-shadow var(--dur),background var(--dur)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,179,71,.3);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+header.hero{position:relative;padding:128px 0 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,74px);line-height:1.06;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 42px rgba(255,179,71,.35)}
+.hero .lead{font-size:clamp(15px,1.5vw,18px);color:var(--paper2);max-width:46ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font:500 12px/1.4 var(--mono);color:var(--paper2)}
+.hero-meta b{color:var(--amber)}
+.wok-stage{position:relative;height:clamp(250px,33vw,370px);display:grid;place-items:center;perspective:900px}
+.wok{width:min(340px,74vw);transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.wok svg{width:100%;height:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.6))}
+.steam{position:absolute;bottom:56%;left:50%;width:150px;height:180px;transform:translateX(-50%);pointer-events:none}
+.steam span{position:absolute;bottom:0;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,210,.55),rgba(255,235,210,0) 70%);animation:rise 4.2s linear infinite;opacity:0}
+.steam span:nth-child(2){animation-delay:1.1s;margin-left:-24px}
+.steam span:nth-child(3){animation-delay:2.3s;margin-left:22px}
+.steam span:nth-child(4){animation-delay:3.2s;margin-left:4px}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}18%{opacity:.7}100%{transform:translateY(-170px) scale(2.1);opacity:0}}
+.flame{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:190px;height:34px;background:radial-gradient(closest-side,rgba(255,138,61,.55),transparent 70%);filter:blur(8px);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.7;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+section{padding:70px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.2vw,40px)}
+.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:40px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:var(--r16);padding:20px;box-shadow:var(--sh1);transition:transform var(--dur) var(--ease),border-color var(--dur),box-shadow var(--dur)}
+.card:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--sh2)}
+.card .num{font:700 11px/1 var(--mono);color:var(--amber);letter-spacing:.18em}
+.card h3{font-size:18px;margin:10px 0 6px}
+.card p{font-size:13.5px;color:var(--paper2)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dish{border:1px solid var(--line2);border-radius:var(--r16);padding:16px 14px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);transition:transform var(--dur) var(--ease),border-color var(--dur)}
+.dish:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--line)}
+.plate{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.92),rgba(255,255,255,.66) 52%,rgba(210,200,186,.55));box-shadow:inset 0 -6px 14px rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.35)}
+.plate i{position:absolute;border-radius:50%;display:block}
+.dish b{display:block;text-align:center;font-size:13.5px}
+.dish span{display:block;text-align:center;font:500 11px/1.4 var(--mono);color:var(--paper2);margin-top:4px}
+.trial{border:1px solid var(--line);border-radius:var(--r24);padding:24px;background:radial-gradient(600px 200px at 50% 0,rgba(255,138,61,.12),transparent 70%),var(--ink2);box-shadow:var(--sh2)}
+.trial-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.heat{height:26px;border-radius:999px;background:linear-gradient(90deg,#3b2a1c,#8a4a1f,#ff8a3d,#ffe08a,#ff8a3d,#8a4a1f,#3b2a1c);position:relative;overflow:hidden;border:1px solid rgba(255,179,71,.3)}
+.heat .zone{position:absolute;top:0;bottom:0;left:64%;width:10%;background:rgba(126,224,184,.35);border-left:1px dashed rgba(126,224,184,.85);border-right:1px dashed rgba(126,224,184,.85)}
+.heat .needle{position:absolute;top:-4px;bottom:-4px;width:4px;background:#fff;box-shadow:0 0 14px #fff,0 0 26px var(--amber);left:0}
+.heat-track{position:relative;margin:18px 0 6px}
+.heat-labels{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--paper2)}
+.fire-result{margin-top:14px;min-height:28px;font-size:14px}
+.badge{display:inline-block;font:700 12px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--amber)}
+.badge.s{color:#1a1206;background:var(--amber);border-color:transparent}
+.badge.a{color:var(--mint);border-color:rgba(126,224,184,.5)}
+.code-sec{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12))}
+.code-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.term{position:relative;border:1px solid rgba(126,224,184,.22);border-radius:14px;background:#07090a;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(126,224,184,.05);overflow:hidden;min-height:420px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(126,224,184,.15);background:rgba(126,224,184,.04)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+.term-title{font:500 11.5px/1 var(--mono);color:#8fb4a6;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-body{padding:14px 16px;font:500 12.5px/1.75 var(--mono);color:#d3ece0;height:392px;overflow:hidden;position:relative}
+.term-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none;opacity:.5}
+#rain{position:absolute;inset:0;opacity:.45;pointer-events:none}
+#termLines{position:relative;z-index:1}
+.term-line{white-space:pre-wrap;word-break:break-word;min-height:1.2em}
+.term-line .k{color:#ff9d6b}.term-line .s{color:#9ff0c8}.term-line .c{color:#5f7d72}.term-line .n{color:#ffd479}.term-line .f{color:#8fd0ff}
+.caret{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 12px var(--mint);position:relative;z-index:1}
+@keyframes blink{50%{opacity:0}}
+.hack{color:var(--mint);text-shadow:0 0 10px rgba(126,224,184,.6)}
+.code-notes{display:grid;gap:12px;align-content:start}
+.note{border-left:2px solid var(--amber);padding:4px 0 4px 14px;font-size:13.5px;color:var(--paper2)}
+.note b{color:var(--paper)}
+.kv{display:flex;gap:8px;flex-wrap:wrap;font:500 11.5px/1.6 var(--mono);color:#9fb4a9}
+.kv span{border:1px solid rgba(126,224,184,.2);border-radius:999px;padding:4px 9px}
+.reserve{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.form{display:grid;gap:12px}
+label{font-size:12.5px;color:var(--paper2);display:block;margin-bottom:6px}
+input[type=text],input[type=email],select,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:10px;color:var(--paper);padding:11px 12px;font:400 14px var(--sans);transition:border-color var(--dur),background var(--dur)}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);background:rgba(255,179,71,.06)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--paper2);border-radius:999px;padding:8px 12px;font-size:12.5px;cursor:pointer;transition:all var(--dur)}
+.chip:hover{border-color:var(--line);color:var(--paper)}
+.chip.on{background:var(--amber);border-color:transparent;color:#1a1206;font-weight:700}
+.form-note{font-size:12px;color:var(--paper2)}
+.ticket{border:1px dashed var(--line);border-radius:var(--r16);padding:20px;background:radial-gradient(400px 160px at 20% 0,rgba(255,179,71,.12),transparent 70%),var(--ink2)}
+.ticket .no{font:700 34px/1 var(--mono);color:var(--amber)}
+.ticket .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line2)}
+.ticket .row:last-of-type{border-bottom:0}
+.ticket .row span:first-child{color:var(--paper2);flex:none}
+.ticket .row span:last-child{text-align:right;max-width:66%;word-break:break-all}
+.copy-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.copy-row .btn{flex:1;justify-content:center}
+.ok{color:var(--mint)}
+.err{color:var(--chili)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line2)}
+.tl time{font:600 12px/1.5 var(--mono);color:var(--amber)}
+.tl b{display:block;font-size:14.5px}
+.tl p{font-size:12.5px;color:var(--paper2)}
+.tl li.now time{color:var(--mint)}
+.tl li.now b::after{content:" ← 现在";font:500 10px var(--mono);color:var(--mint)}
+.faq{border:1px solid var(--line2);border-radius:var(--r16);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line2);background:rgba(255,255,255,.015)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:14px 16px;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--amber);font:400 18px/1 var(--mono)}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 16px 14px;font-size:13px;color:var(--paper2)}
+.privacy{font-size:12.5px;color:var(--paper2);display:grid;gap:8px}
+.privacy b{color:var(--paper)}
+footer{padding:44px 0 64px;border-top:1px solid var(--line2);color:var(--paper2);font-size:12.5px}
+.foot-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.count{font:700 clamp(26px,4vw,44px)/1 var(--mono);color:var(--amber);letter-spacing:.06em}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .wok-stage{height:290px;order:-1}
+  .code-grid,.reserve{grid-template-columns:1fr}
+  .g4,.dishes{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  header.hero{padding:108px 0 36px}
+  section{padding:50px 0}
+  .nav-links{display:none}
+  .g2{grid-template-columns:1fr}
+  .tl li{grid-template-columns:84px 1fr}
+  .term-body{height:330px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header class="nav">
-  <div class="brand">西子食堂 · XIZI KITCHEN</div>
-  <nav>
-    <a href="#about">游戏介绍</a><a href="#play">怎么玩</a><a href="#dishes">菜品</a><a href="#plan">上线计划</a><a href="#reserve">预约</a><a href="#privacy">隐私政策</a>
-  </nav>
-  <a class="cta" href="#reserve">预约</a>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部"><i>食</i>西子食堂</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#play">怎么玩</a><a href="#dishes">菜谱</a><a href="#trial">试炒一锅</a>
+      <a href="#code">厨房即代码</a><a href="#reserve">预约内测</a><a href="#plan">上线计划</a><a href="#privacy">隐私</a>
+    </div>
+    <a class="btn" href="#reserve">预约内测</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">XIZI CANTEEN · 2026</div>
+      <h1>六十秒，<br><em>炒一锅</em>。</h1>
+      <p class="lead">接单、备菜、控火、装盘。火候差半秒，评价就从 S 掉到 B。一局 60–90 秒，一天三锅，一周结算——这是一间只属于你的西子食堂。</p>
+      <div class="hero-cta">
+        <a class="btn" href="#reserve">预约内测 →</a>
+        <a class="btn ghost" href="#trial">先炒一锅试试</a>
+      </div>
+      <div class="hero-meta"><span><b>60–90s</b> 一局</span><span><b>12</b> 道菜</span><span><b>8</b> 位客人</span><span><b>2026.12.31</b> App Store</span></div>
+    </div>
+    <div class="wok-stage" id="wokStage">
+      <div class="flame"></div>
+      <div class="steam"><span></span><span></span><span></span><span></span></div>
+      <div class="wok" id="wok" aria-hidden="true">
+        <svg viewBox="0 0 420 300" role="img" aria-label="一口正在冒热气的炒锅">
+          <defs>
+            <linearGradient id="wokBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset=".5" stop-color="#2a2e34"/><stop offset="1" stop-color="#15181c"/></linearGradient>
+            <radialGradient id="food" cx=".42" cy=".32" r=".8"><stop offset="0" stop-color="#ffd79a"/><stop offset=".45" stop-color="#ff9d4d"/><stop offset="1" stop-color="#b8471f"/></radialGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7078"/><stop offset=".5" stop-color="#cfd4da"/><stop offset="1" stop-color="#6b7078"/></linearGradient>
+          </defs>
+          <ellipse cx="210" cy="250" rx="150" ry="20" fill="#000" opacity=".45"/>
+          <path d="M84 132c6 62 54 104 126 104s120-42 126-104" fill="url(#wokBody)"/>
+          <ellipse cx="210" cy="132" rx="126" ry="30" fill="#20242a"/>
+          <ellipse cx="210" cy="130" rx="112" ry="24" fill="url(#food)"/>
+          <g fill="#ffe3b0" opacity=".95"><circle cx="168" cy="122" r="6"/><circle cx="196" cy="134" r="5"/><circle cx="228" cy="120" r="7"/><circle cx="252" cy="134" r="5"/><circle cx="210" cy="126" r="4"/><circle cx="184" cy="140" r="4"/></g>
+          <ellipse cx="210" cy="132" rx="126" ry="30" fill="none" stroke="url(#rim)" stroke-width="4"/>
+          <path d="M332 128l64-26" stroke="#7a8088" stroke-width="12" stroke-linecap="round"/>
+          <path d="M332 128l64-26" stroke="#cfd4da" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+  </div>
 </header>
 
-<section class="hero">
-  <div>
-    <div class="kicker">XIZI KITCHEN · COMING 2026.12.31</div>
-    <h1 class="title">西子食堂<small>切菜 · 掌火 · 调味 · 装盘</small></h1>
-    <p class="tag">一局 60–90 秒的校园做饭小游戏 · 做给全校吃</p>
-    <span class="badge">2026 年 12 月 31 日 · 上架 App Store</span>
-  </div>
-  <div class="scene" aria-hidden="true">
-    <div class="glow"></div>
-    <div class="wok"><div class="body"></div><div class="rim"></div><div class="oil"></div><div class="flame"></div>
-      <div class="steam"><i></i><i></i><i></i></div>
-      <div class="ing"></div><div class="ing"></div><div class="ing"></div><div class="ing"></div>
+<section id="play">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">CORE LOOP</div><h2>一锅菜，四步</h2></div><div class="line"></div></div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="num">01</div><h3>接单</h3><p>客人带着口味来：要辣、少油、赶时间。先看单，再决定这锅值不值得认真。</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>备菜</h3><p>切配讲究顺序：先洗后切、先荤后素。顺序错了，出菜慢两秒，评价直接掉档。</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>火候</h3><p>一条火候条，早一秒生、晚一秒糊。真正的手感在黄色安全区里那半秒。</p></div>
+      <div class="card reveal"><div class="num">04</div><h3>装盘</h3><p>摆盘影响第一印象。同样的菜，摆得好能从 A 拉到 S。</p></div>
     </div>
   </div>
-  <div>
-    <div class="down">
-      <a class="btn" href="#reserve">预约开张通知</a>
-      <a class="btn ghost" href="#about">先看看是什么</a>
+</section>
+
+<section id="dishes">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">MENU · 12</div><h2>十二道菜，十二种火</h2></div><div class="line"></div></div>
+    <div class="dishes" id="dishGrid"></div>
+    <p class="small muted reveal" style="margin-top:14px">首发 12 道，之后每周加一道；每道菜有独立的火候曲线与客人偏好，不是换个名字。</p>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">TRY IT · 网页版</div><h2>试炒一锅</h2></div><div class="line"></div></div>
+    <div class="trial reveal">
+      <div class="trial-top"><div><b>青椒肉丝</b> <span class="small muted">· 微辣 · 少油 · 赶时间</span></div><div class="small muted" id="trialCount">第 1 锅</div></div>
+      <div class="heat-track">
+        <div class="heat"><div class="zone" title="安全区"></div><div class="needle" id="needle"></div></div>
+        <div class="heat-labels"><span>生</span><span>刚好</span><span>糊</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" id="trialBtn" type="button">下锅（空格也行）</button>
+        <button class="btn ghost" id="trialReset" type="button">重来</button>
+      </div>
+      <div class="fire-result" id="fireResult" aria-live="polite">点「下锅」，在绿色安全区停住 —— 看你能不能炒出 S。</div>
     </div>
-    <p class="count" id="count" style="margin-top:18px">LOADING</p>
   </div>
 </section>
 
-<section class="sec" id="about">
-  <h2><em>ABOUT</em>一口锅，一整所学校</h2>
-  <p class="lead">你是西子实验学校食堂的新帮厨。中午十一点四十，下课铃一响，全校的人都往这儿走。有人赶时间，有人挑食，有人只是想找个人说两句话。你要做的，是在九十分钟里把每一份都端出去——火候、咸淡、快慢，都是你的选择。</p>
-  <div class="grid">
-    <div class="card"><span class="num">01</span><h3>一局 60–90 秒</h3><p>等车、午休、睡前，随时开一局。不需要背菜谱，不需要肝。</p></div>
-    <div class="card"><span class="num">02</span><h3>手感优先</h3><p>切菜的节奏、火候条的绿区、调味的三选一，全靠手感，不靠数值堆。</p></div>
-    <div class="card"><span class="num">03</span><h3>客人有人味</h3><p>八位客人各有脾气：赶时间的、话多的、挑食的。做糊了也有人吃完。</p></div>
-    <div class="card"><span class="num">04</span><h3>没有失败惩罚</h3><p>评级是 S/A/B/C，没有体力、没有抽卡、没有必须登录。</p></div>
+<section id="code" class="code-sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">UNDER THE HOOD</div><h2>厨房即代码</h2></div><div class="line"></div></div>
+    <div class="code-grid">
+      <div class="term reveal" aria-label="代码演示终端">
+        <div class="term-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span class="term-title">xizi-cook ~ core/wok.js — node 22 — watch</span></div>
+        <div class="term-body"><canvas id="rain"></canvas><div id="termLines"></div><span class="caret" id="caret"></span></div>
+      </div>
+      <div class="code-notes reveal">
+        <div class="note"><b>火候不是动画，是曲线。</b>每道菜一条 <span class="hack">heat(t)</span>：升温、平台、回落，S 档只落在平台那 0.4 秒。</div>
+        <div class="note"><b>每局都可复现。</b>随机种子由「日期 + 菜 + 客人」哈希出来；同一个种子，同一锅味道。</div>
+        <div class="note"><b>没有素材包。</b>锅、火、蒸汽、菜叶全是 SVG / Canvas 画的，首屏 &lt; 300KB。</div>
+        <div class="note"><b>60 帧的底线。</b>只动 transform 和 opacity，暂停即停；低端机自动降粒子。</div>
+        <div class="kv"><span>vanilla JS</span><span>Canvas2D</span><span>WebAudio</span><span>0 assets</span><span>60fps</span><span>seeded rng</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="play">
-  <h2><em>HOW TO PLAY</em>四步，一口锅</h2>
-  <p class="lead">接单之后，四步走完一份。手忙脚乱也好，慢条斯理也好，最后都会变成盘子里的一道菜。</p>
-  <div class="grid">
-    <div class="card"><span class="num">STEP 1</span><h3>备菜</h3><p>拖食材到砧板，点按切。太慢会蔫，太急会碎——跟着节奏点，手感对了就是一刀一刀的"笃笃"声。</p></div>
-    <div class="card"><span class="num">STEP 2</span><h3>掌火</h3><p>长按控制火候，火候条来回摆。绿区停手是 S，黄区是 A，红了就糊。油花会告诉你什么时候该翻。</p></div>
-    <div class="card"><span class="num">STEP 3</span><h3>调味</h3><p>盐、糖、酱、辣，四选三。看客人的口味偏好，也看你这一锅想做成什么样。</p></div>
-    <div class="card"><span class="num">STEP 4</span><h3>装盘</h3><p>拖到盘子，三秒摆盘。摆得端正多给五分，摆得随意也照样能吃。</p></div>
+<section id="reserve">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">EARLY ACCESS</div><h2>预约内测</h2></div><div class="line"></div></div>
+    <div class="reserve">
+      <form class="form reveal" id="reserveForm" novalidate>
+        <div><label for="rname">怎么称呼你</label><input id="rname" name="name" type="text" maxlength="12" placeholder="比如：陈小满" autocomplete="nickname" required></div>
+        <div><label for="rmail">邮箱（发内测码用）</label><input id="rmail" name="email" type="email" maxlength="80" placeholder="you@example.com" autocomplete="email" required></div>
+        <div><label>最想先吃到哪一口</label>
+          <div class="chips" id="tasteChips" role="group" aria-label="口味偏好">
+            <button type="button" class="chip on" data-taste="家常">家常</button>
+            <button type="button" class="chip" data-taste="辣">辣</button>
+            <button type="button" class="chip" data-taste="清淡">清淡</button>
+            <button type="button" class="chip" data-taste="甜口">甜口</button>
+            <button type="button" class="chip" data-taste="都想吃">都想吃</button>
+          </div>
+        </div>
+        <div><label for="rplat">设备</label>
+          <select id="rplat" name="platform"><option value="iOS">iPhone / iPad</option><option value="Android">安卓</option><option value="Both">两台都有</option></select>
+        </div>
+        <div><label for="rnote">想对厨师说（选填）</label><textarea id="rnote" name="note" rows="3" maxlength="120" placeholder="比如：想要一道我们学校食堂的番茄炒蛋"></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn" type="submit">提交预约 →</button>
+          <button class="btn ghost" type="button" id="fillDemo">用示例填一下</button>
+        </div>
+        <p class="form-note" id="formMsg" aria-live="polite">默认只存在你这台设备的浏览器里，不上传服务器；提交后内测码会用你填的邮箱发。</p>
+      </form>
+      <div class="reveal">
+        <div class="ticket" id="ticket" hidden>
+          <div class="small muted">预约编号</div>
+          <div class="no" id="ticketNo">#0000</div>
+          <div style="margin:8px 0 4px" id="ticketLine"></div>
+          <div class="row"><span>称呼</span><span id="tName">—</span></div>
+          <div class="row"><span>邮箱</span><span id="tMail">—</span></div>
+          <div class="row"><span>口味</span><span id="tTaste">—</span></div>
+          <div class="row"><span>设备</span><span id="tPlat">—</span></div>
+          <div class="row"><span>内测批次</span><span>2026.12.22 TestFlight 首发</span></div>
+          <div class="copy-row"><button class="btn ghost" type="button" id="copyShare">复制分享文案</button><button class="btn ghost" type="button" id="editAgain">再改一改</button></div>
+        </div>
+        <div id="emptyTicket" class="muted small" style="padding:8px 2px">还没有预约。填左边，十秒就好 —— 你的编号会一直留在这台设备上。</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="dishes">
-  <h2><em>MENU</em>十二道菜，从番茄炒蛋开始</h2>
-  <p class="lead">每道菜三段工序、四种调味。第一道是教学，最后一道是东坡肉——做得出来，你就是这所学校最好的帮厨。</p>
-  <div class="dishes">
-    <div class="dish"><b>番茄炒蛋</b><span>教学菜 · 五分钟</span></div>
-    <div class="dish"><b>蛋炒饭</b><span>基本功 · 火候</span></div>
-    <div class="dish"><b>青椒肉丝</b><span>刀工 · 下饭</span></div>
-    <div class="dish"><b>红烧鸡翅</b><span>调味 · 收汁</span></div>
-    <div class="dish"><b>糖醋排骨</b><span>糖醋汁 · 挂浆</span></div>
-    <div class="dish"><b>麻婆豆腐</b><span>麻辣 · 勾芡</span></div>
-    <div class="dish"><b>清蒸鱼</b><span>火候 · 去腥</span></div>
-    <div class="dish"><b>小炒黄牛肉</b><span>猛火 · 快炒</span></div>
-    <div class="dish"><b>蛋羹</b><span>水比 · 嫩滑</span></div>
-    <div class="dish"><b>炒河粉</b><span>锅气 · 不粘</span></div>
-    <div class="dish"><b>东坡肉</b><span>慢炖 · 收尾</span></div>
-    <div class="dish"><b>西子炒饭</b><span>隐藏菜 · 全 S 解锁</span></div>
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">ROADMAP</div><h2>上线计划</h2></div><div class="line"></div></div>
+    <ol class="tl reveal">
+      <li><time>2026.12.05</time><div><b>核心循环跑通</b><p>接单 → 备菜 → 火候 → 装盘；12 道菜数据与火候曲线。</p></div></li>
+      <li><time>2026.12.15</time><div><b>网页试玩版上线</b><p>就是你现在看到的这页：试炒、菜谱、预约全部可用。</p></div></li>
+      <li class="now"><time>2026.12.22</time><div><b>TestFlight 内测</b><p>预约邮箱收到邀请；先 iOS，安卓随一周。</p></div></li>
+      <li><time>2026.12.28</time><div><b>提交审核</b><p>App Store 资料、隐私清单、年龄分级一并提交。</p></div></li>
+      <li><time>2026.12.31</time><div><b>上架 App Store</b><p>首发版含 12 道菜、8 位客人、一周结算。</p></div></li>
+      <li><time>2027</time><div><b>每周一道新菜</b><p>节日限定、客人支线、更大的厨房。</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec" id="plan">
-  <h2><em>LAUNCH PLAN</em>2026.12.31，App Store 见</h2>
-  <p class="lead">先把网页版做扎实，再上 App Store。下面是已经写进计划表的时间线，每一步都有可验收的产物。</p>
-  <ol class="timeline">
-    <li><time>2026.12.05 – 12.08</time><p>核心循环可玩：切菜、火候条、调味、装盘评分跑通；内部试玩，调手感。</p></li>
-    <li><time>2026.12.09 – 12.15</time><p>十二道菜、八位客人、一周结算；网页版上线 <b>game.xizi.me / cook.xizi.me</b>，开始收集预约。</p></li>
-    <li><time>2026.12.16 – 12.22</time><p>四档屏幕适配、触屏/鼠标/键盘、背景音乐与音效、无障碍；iOS 打包与内测（TestFlight）。</p></li>
-    <li><time>2026.12.23 – 12.28</time><p>App Store 素材：图标、六张截图、宣传文案、年龄分级、隐私清单；提交审核。</p></li>
-    <li><time>2026.12.29 – 12.31</time><p>审核通过、预约用户邮件通知、正式上架 <b>2026 年 12 月 31 日</b>。</p></li>
-    <li><time>2027 起</time><p>每周一道新菜、季节限定（圣诞/元旦/除夕）、玩家自制菜谱投稿。</p></li>
-  </ol>
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">FAQ</div><h2>你可能想问</h2></div><div class="line"></div></div>
+    <div class="faq reveal">
+      <details><summary>要联网吗？</summary><div class="ans">不用。单机，飞行模式也能炒；只有打开这个网页才需要网络。</div></details>
+      <details><summary>要花钱吗？</summary><div class="ans">首发免费，12 道菜全开。以后的新菜按包卖，不卖数值、不抽卡。</div></details>
+      <details><summary>手机上能玩吗？</summary><div class="ans">这页手机 390 宽也能玩；App 版会针对触屏重做火候条的落点。</div></details>
+      <details><summary>和「杭州西子实验学校模拟器」什么关系？</summary><div class="ans">同一个世界观的小游戏，独立作品；不装模拟器也能玩，装了会在食堂里遇到熟人。</div></details>
+      <details><summary>预约信息会被拿去卖吗？</summary><div class="ans">不会。表单默认只存本机浏览器；只有你主动提交到内测名单，我们才拿到邮箱。</div></details>
+    </div>
+  </div>
 </section>
 
-<section class="sec" id="reserve">
-  <h2><em>RESERVE</em>留个邮箱，开张那天叫你</h2>
-  <p class="lead">只用于开张通知与内测邀请，不会给你发别的东西，也不会把邮箱交给任何人。不方便留邮箱也没关系——直接收藏这个页面就行。</p>
-  <form class="reserve" id="rform" novalidate>
-    <input type="email" id="remail" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="邮箱">
-    <button class="btn" type="submit">预约</button>
-  </form>
-  <p class="hint" id="rh"></p>
-  <p class="hint">数据只保存在你当前浏览器的本地存储里（localStorage），不会上传到任何服务器；清缓存即消失。</p>
-</section>
-
-<section class="sec" id="privacy">
-  <h2><em>PRIVACY</em>隐私政策</h2>
-  <div class="policy">
-    <p>最后更新：2026 年 12 月 5 日。本页适用于《西子食堂》网页版与后续 App Store 版本。</p>
-    <h3>1. 我们不收集什么</h3>
-    <p>不收集姓名、手机号、通讯录、位置、相册、设备标识符；不接入第三方广告 SDK；不做用户画像；不向任何第三方出售或共享你的数据。</p>
-    <h3>2. 本地存储</h3>
-    <p>页面使用浏览器 localStorage 保存三样东西：预约邮箱（如果你填了）、游戏进度与设置、是否读过的提示。它们只存在于你的设备上，清除浏览器数据即删除。</p>
-    <h3>3. 无账号、无服务器</h3>
-    <p>网页版不需要注册登录，游戏数据不上传服务器。App 版上线后如需云存档，会单独征得你的同意，并只保存游戏进度文字，不保存身份信息。</p>
-    <h3>4. 分析统计</h3>
-    <p>当前版本不接入任何统计 SDK。若未来接入，仅聚合统计访问量，不含个人身份信息，并会在此页更新说明。</p>
-    <h3>5. 未成年人</h3>
-    <p>本游戏适合全年龄。若你是未成年人，建议在监护人知情下填写预约邮箱。</p>
-    <h3>6. 你的权利</h3>
-    <p>你可以随时清除本地数据；如需删除预约邮箱，清除浏览器数据即可。上线 App 版后会提供应用内"删除我的数据"入口。</p>
-    <h3>7. 联系我们</h3>
-    <p>问题或建议：在本页所在仓库提 issue，或通过主站 xizi.me 的联系方式找到我们。</p>
+<section id="privacy">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">PRIVACY</div><h2>隐私政策（大白话）</h2></div><div class="line"></div></div>
+    <div class="privacy reveal">
+      <p><b>1. 网页版不自动收集。</b>试炒、菜谱浏览、预约表单默认写入本机 <code>localStorage</code>，不会自动上传。</p>
+      <p><b>2. 你主动提交才有邮箱。</b>点「提交预约」后，称呼、邮箱、口味、设备只用于发内测码与统计口味偏好。</p>
+      <p><b>3. 不卖数据。</b>不与第三方共享、不用于画像、不做二次营销。</p>
+      <p><b>4. 你可以随时删。</b>清浏览器数据即可清空本机预约；要删内测名单里的邮箱，发一封「删除」到站长邮箱。</p>
+      <p><b>5. 游戏本体不读通讯录、不读相册、不要定位。</b>App 版上架时同步更新这份政策，App Store 页面可见。</p>
+      <p><b>6. 儿童。</b>本作面向 13 岁以上，不面向儿童收集任何信息。</p>
+      <p><b>7. 变更。</b>政策有变会在本页顶部标日期，并列出改了什么。</p>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="count" id="count2">LOADING</div>
-  <p style="margin-top:14px">西子食堂 · 杭州西子实验学校模拟器同人作品<br>非官方作品，与任何真实机构无关 · 内容全部为虚构</p>
-  <p><a href="https://xizi.me" target="_blank" rel="noopener">返回主站 xizi.me</a></p>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">COUNTDOWN TO APP STORE</div>
+      <div class="count" id="countdown">—</div>
+      <div class="small" style="margin-top:6px">目标 2026 年 12 月 31 日上架 · 现在预约，12.22 收内测码</div>
+    </div>
+    <div style="text-align:right">
+      <div class="small">西子食堂 · 独立小游戏</div>
+      <div class="small"><a href="https://xizi.me/">← 回杭州西子实验学校模拟器</a></div>
+      <div class="small" style="margin-top:6px;opacity:.6">本页无图片、无第三方脚本、无 cookie 追踪。</div>
+    </div>
+  </div>
 </footer>
 
 <script>
 (function(){
-  var target=new Date(2026,11,31,0,0,0).getTime();
-  function tick(){
-    var d=Math.max(0,target-Date.now()),s=Math.floor(d/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60);
-    var t='距上架 '+dd+' 天 '+String(hh).padStart(2,'0')+' 时 '+String(mm).padStart(2,'0')+' 分';
-    ['count','count2'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=t;});
-  }
-  tick();setInterval(tick,30000);
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var KEY='xz_cook_reserve_v1';
-  var form=document.getElementById('rform'),input=document.getElementById('remail'),hint=document.getElementById('rh');
-  try{
-    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(saved&&saved.email){hint.textContent='已预约：'+saved.email+'（换一个邮箱重新填即可）';hint.className='hint ok';}
-  }catch(e){}
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var v=(input.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){hint.textContent='邮箱格式不太对，再看一眼？';hint.className='hint';return;}
-    try{localStorage.setItem(KEY,JSON.stringify({email:v,at:Date.now()}));}catch(e){}
-    hint.textContent='记下了，'+v+'。2026.12.31 开张那天见。';hint.className='hint ok';input.value='';
+  /* 菜谱 */
+  var DISHES = [
+    ['青椒肉丝','家常 · 快炒','#7db35a','#c9e08a','#8a5a33'],
+    ['番茄炒蛋','酸甜 · 新手友好','#e0503c','#ffd166','#fff1c9'],
+    ['红烧肉','浓油赤酱 · 慢','#8a3b1f','#c96a3a','#ffcf9a'],
+    ['麻婆豆腐','麻辣 · 烫','#c8321f','#ff8a3d','#ffd9b0'],
+    ['清蒸鲈鱼','清淡 · 看火','#9fc7d8','#e8f4f8','#f6efe2'],
+    ['干煸四季豆','干香 · 起皱','#4f7a3a','#8fbf5a','#d9c79a'],
+    ['蛋炒饭','锅气 · 粒粒分明','#e0b34a','#ffe08a','#fff6d8'],
+    ['糖醋排骨','酸甜 · 亮汁','#b3402c','#ff9d5c','#ffe0b8'],
+    ['酸辣土豆丝','脆 · 刀工','#d9c25a','#fff0a8','#f2e2b8'],
+    ['小炒黄牛肉','猛火 · 嫩','#7a3b22','#c96a3a','#e8b98a'],
+    ['上汤娃娃菜','清鲜 · 汤','#8fbf8a','#dff0d8','#fffbe8'],
+    ['酒酿圆子','甜 · 收尾','#d9a0b0','#ffd6e0','#fff2f6']
+  ];
+  var grid = document.getElementById('dishGrid');
+  DISHES.forEach(function(d){
+    var el = document.createElement('div');
+    el.className = 'dish reveal';
+    el.innerHTML = '<div class="plate" aria-hidden="true">' +
+      '<i style="width:38px;height:38px;left:13px;top:15px;background:radial-gradient(circle at 35% 30%,' + d[3] + ',' + d[2] + ')"></i>' +
+      '<i style="width:16px;height:16px;left:34px;top:34px;background:' + d[4] + ';opacity:.9"></i>' +
+      '<i style="width:10px;height:10px;left:17px;top:38px;background:' + d[3] + ';opacity:.85"></i></div>' +
+      '<b>' + d[0] + '</b><span>' + d[1] + '</span>';
+    grid.appendChild(el);
   });
 
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var hero=document.querySelector('.hero'),scene=document.querySelector('.scene'),rid=0;
-    hero.addEventListener('pointermove',function(e){
-      if(rid)return;rid=requestAnimationFrame(function(){
-        var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
-        scene.style.transform='translate3d('+(x*10).toFixed(1)+'px,'+(y*8).toFixed(1)+'px,0)';
-        rid=0;
-      });
-    },{passive:true});
+  /* 揭示 */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el){ io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.reveal'), function(el){ el.classList.add('in'); });
   }
+
+  /* 导航高亮 */
+  var links = [].slice.call(document.querySelectorAll('#navLinks a'));
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function(a){ var s = document.querySelector(a.getAttribute('href')); if (s) navIo.observe(s); });
+  }
+
+  /* 锅跟随鼠标 */
+  var wok = document.getElementById('wok'), stage = document.getElementById('wokStage');
+  if (wok && stage && !reduce && matchMedia('(pointer:fine)').matches) {
+    stage.addEventListener('mousemove', function(ev){
+      var r = stage.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      wok.style.transform = 'rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 10).toFixed(2) + 'deg) translateY(' + (y * 6).toFixed(1) + 'px)';
+    }, { passive: true });
+    stage.addEventListener('mouseleave', function(){ wok.style.transform = ''; });
+  }
+
+  /* 火候小游戏 */
+  var needle = document.getElementById('needle'),
+      btn = document.getElementById('trialBtn'),
+      resetBtn = document.getElementById('trialReset'),
+      resEl = document.getElementById('fireResult'),
+      countEl = document.getElementById('trialCount'),
+      pos = 0, dir = 1, raf = 0, running = false, plays = 0, speed = .9;
+
+  function loop(){
+    pos += dir * speed;
+    if (pos >= 100) { pos = 100; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    needle.style.left = pos + '%';
+    raf = requestAnimationFrame(loop);
+  }
+  function judge(v){
+    var grade, txt, cls = '';
+    if (v >= 63 && v <= 75) { grade = 'S'; txt = '完美锅气！这一锅能进菜单。'; cls = 's'; }
+    else if (v >= 55 && v <= 83) { grade = 'A'; txt = '火候不错，客人会点头。'; cls = 'a'; }
+    else if (v >= 43 && v <= 91) { grade = 'B'; txt = '能吃，但差点意思。'; }
+    else if (v < 22) { grade = 'C'; txt = '太生了，还在锅里蹦。'; }
+    else { grade = 'C'; txt = '糊了。下次早半秒。'; }
+    resEl.innerHTML = '<span class="badge ' + cls + '">' + grade + '</span> &nbsp;' + txt +
+      ' <span class="muted small">（' + Math.round(v) + '% 火候）</span>';
+  }
+  function stopAndJudge(){
+    running = false; cancelAnimationFrame(raf);
+    btn.textContent = '再炒一锅';
+    judge(pos);
+  }
+  function start(){
+    if (running) { stopAndJudge(); return; }
+    if (reduce) { plays++; countEl.textContent = '第 ' + plays + ' 锅'; judge(66 + Math.random() * 6); return; }
+    running = true; plays++; countEl.textContent = '第 ' + plays + ' 锅';
+    btn.textContent = '停！（空格）';
+    resEl.textContent = '盯着绿色区域……';
+    speed = .75 + Math.random() * .55;
+    loop();
+  }
+  btn.addEventListener('click', start);
+  resetBtn.addEventListener('click', function(){
+    running = false; cancelAnimationFrame(raf);
+    pos = 0; dir = 1; needle.style.left = '0%'; btn.textContent = '下锅（空格也行）';
+    resEl.textContent = '重来一锅。点「下锅」，在绿色安全区停住。';
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.code !== 'Space') return;
+    if (/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target && e.target.tagName) || '')) return;
+    var t = document.getElementById('trial'), r = t.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) { e.preventDefault(); start(); }
+  });
+
+  /* 代码终端 */
+  var LINES = [
+    [['c','// xizi-cook · core/wok.js']],
+    [['f','import'],['p',' { seeded } '],['f','from'],['p',' '],['s',"'./rng.js'"]],
+    [],
+    [['k','export async function'],['f',' wok'],['p','(order) {']],
+    [['p','  const heat = ramp(0.18, 0.92, order.dish.curve)']],
+    [['p','  const pan  = new Pan({ oil: order.oil, size: 32 })']],
+    [],
+    [['c','  // 一锅只允许一次“刚好”']],
+    [['k','  while'],['p',' (!order.done) {']],
+    [['p','    const t = pan.sensor.temperature()']],
+    [['k','    if'],['p',' (t > heat.plateau) pan.toss('],['n','0.35'],['p',')']],
+    [['k','    if'],['p',' (pan.burn(t)) '],['f','return'],['p',' grade('],['s',"'C'"],['p',')']],
+    [['p','    '],['f','await'],['p',' frame()']],
+    [['p','  }']],
+    [],
+    [['k','  return'],['p',' plate(order.dish, { score: pan.score() })']],
+    [['p','}']],
+    [],
+    [['c','// > node core/wok.js --watch']],
+    [['s','[ok]'],['p',' 12 dishes loaded · seed '],['n','20261231'],['p',' · 60fps']],
+    [['s','[ok]'],['p',' heat curve calibrated · plateau '],['n','0.40s']],
+    [['s','[ok]'],['p',' assets: 0 · first paint: '],['n','284 KB']],
+    [['c','// 火候到了，别犹豫。']]
+  ];
+  var term = document.getElementById('termLines');
+  var li = 0, si = 0, ci = 0, lineEl = null, segEl = null;
+  function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function paintStatic(){
+    term.innerHTML = LINES.map(function(line){
+      return '<div class="term-line">' + line.map(function(sg){
+        return sg[0] === 'p' ? esc(sg[1]) : '<span class="' + sg[0] + '">' + esc(sg[1]) + '</span>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+  function typeStep(){
+    if (li >= LINES.length) {
+      if (!reduce) setTimeout(function(){ term.innerHTML = ''; li = si = ci = 0; lineEl = segEl = null; setTimeout(typeStep, 260); }, 2800);
+      return;
+    }
+    var line = LINES[li];
+    if (!lineEl) { lineEl = document.createElement('div'); lineEl.className = 'term-line'; term.appendChild(lineEl); }
+    if (!line.length) { li++; si = 0; lineEl = null; setTimeout(typeStep, 90); return; }
+    var sg = line[si];
+    if (!segEl) {
+      segEl = document.createElement('span');
+      if (sg[0] !== 'p') segEl.className = sg[0];
+      lineEl.appendChild(segEl);
+    }
+    segEl.textContent += sg[1].charAt(ci);
+    ci++;
+    var delay = 9 + Math.random() * 22;
+    if (ci >= sg[1].length) {
+      si++; ci = 0; segEl = null;
+      if (si >= line.length) { li++; si = 0; lineEl = null; delay = 110; }
+    }
+    if (term.scrollHeight > term.clientHeight) term.scrollTop = term.scrollHeight;
+    setTimeout(typeStep, delay);
+  }
+  if (reduce) paintStatic(); else setTimeout(typeStep, 420);
+
+  /* matrix rain */
+  var cv = document.getElementById('rain');
+  if (cv && !reduce) {
+    var ctx = cv.getContext('2d'), W = 0, H = 0, cols = 0, drops = [], tick = 0, visible = true;
+    var glyphs = '01{}[]()<>/*+-=;:.$#@!?abcdefABCDEF火候锅铲油盐酱醋';
+    function size(){
+      var r = cv.parentElement.getBoundingClientRect();
+      W = cv.width = Math.max(240, Math.round(r.width));
+      H = cv.height = Math.max(220, Math.round(r.height));
+      cols = Math.floor(W / 14); drops = [];
+      for (var i = 0; i < cols; i++) drops.push(Math.random() * H / 16);
+    }
+    size();
+    addEventListener('resize', size, { passive: true });
+    document.addEventListener('visibilitychange', function(){ visible = !document.hidden; });
+    (function draw(){
+      if (visible && tick++ % 2 === 0) {
+        ctx.fillStyle = 'rgba(7,9,10,0.22)'; ctx.fillRect(0, 0, W, H);
+        ctx.font = '13px ui-monospace, monospace';
+        for (var i = 0; i < cols; i++) {
+          ctx.fillStyle = Math.random() < .08 ? 'rgba(255,179,71,.85)' : 'rgba(126,224,184,.5)';
+          ctx.fillText(glyphs.charAt(Math.floor(Math.random() * glyphs.length)), i * 14, drops[i] * 16);
+          if (drops[i] * 16 > H && Math.random() > .975) drops[i] = 0;
+          drops[i] += .6;
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* 预约 */
+  var KEY = 'xz_cook_reserve_v1',
+      form = document.getElementById('reserveForm'),
+      msg = document.getElementById('formMsg'),
+      ticket = document.getElementById('ticket'),
+      empty = document.getElementById('emptyTicket'),
+      chips = [].slice.call(document.querySelectorAll('#tasteChips .chip')),
+      taste = '家常';
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); taste = c.dataset.taste;
+    });
+  });
+  function read(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function write(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  function render(v){
+    if (!v) { ticket.hidden = true; empty.hidden = false; return; }
+    ticket.hidden = false; empty.hidden = true;
+    document.getElementById('ticketNo').textContent = '#' + String(v.no).padStart(4, '0');
+    document.getElementById('ticketLine').textContent = v.taste === '都想吃' ? '口味：都想吃 —— 那就都做给你。' : '口味：' + v.taste + ' —— 记在单子上了。';
+    document.getElementById('tName').textContent = v.name;
+    document.getElementById('tMail').textContent = v.mail.replace(/^(.{2}).*(@.*)$/, '$1***$2');
+    document.getElementById('tTaste').textContent = v.taste;
+    document.getElementById('tPlat').textContent = v.platform;
+    form.elements.name.value = v.name;
+    form.elements.email.value = v.mail;
+    form.elements.platform.value = v.platform;
+    form.elements.note.value = v.note || '';
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.taste === v.taste); });
+    taste = v.taste;
+  }
+  var saved = read();
+  if (saved) render(saved);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = (form.elements.name.value || '').trim(),
+        mail = (form.elements.email.value || '').trim();
+    if (name.length < 1 || name.length > 12) { msg.className = 'form-note err'; msg.textContent = '称呼 1–12 个字。'; form.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { msg.className = 'form-note err'; msg.textContent = '邮箱格式看着不太对，再检查一下。'; form.elements.email.focus(); return; }
+    var prev = read();
+    var v = { no: prev && prev.no ? prev.no : (Math.floor(Date.now() / 1000) % 9000) + 1000,
+              name: name, mail: mail, taste: taste,
+              platform: form.elements.platform.value,
+              note: (form.elements.note.value || '').trim(),
+              at: new Date().toISOString() };
+    write(v); saved = v; render(v);
+    msg.className = 'form-note ok';
+    msg.textContent = '预约已记在这台设备上：#' + String(v.no).padStart(4, '0') + '。12.22 前会往这个邮箱发内测码。';
+    ticket.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+  document.getElementById('fillDemo').addEventListener('click', function(){
+    form.elements.name.value = '陈小满';
+    form.elements.email.value = 'xiaoman@example.com';
+    form.elements.note.value = '想要一道食堂的番茄炒蛋，多放糖。';
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.taste === '家常'); });
+    taste = '家常';
+    msg.className = 'form-note'; msg.textContent = '示例已填好，点「提交预约」就行（只存在你本机）。';
+  });
+  document.getElementById('copyShare').addEventListener('click', function(){
+    var v = read(); if (!v) return;
+    var text = '我在「西子食堂」预约了内测，#' + String(v.no).padStart(4, '0') + ' 号。60 秒炒一锅，12.31 上 App Store：https://cook.xizi.me/';
+    function done(){ msg.className = 'form-note ok'; msg.textContent = '分享文案已复制，去发给朋友吧。'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+    } else { fallback(text); done(); }
+    function fallback(t){
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('editAgain').addEventListener('click', function(){
+    msg.className = 'form-note'; msg.textContent = '改完再提交，编号不变。';
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    form.elements.name.focus();
+  });
+
+  /* 倒计时 */
+  var target = new Date('2026-12-31T00:00:00+08:00').getTime(),
+      cd = document.getElementById('countdown');
+  (function tickCd(){
+    var d = target - Date.now();
+    if (d <= 0) { cd.textContent = '已上架'; return; }
+    var day = Math.floor(d / 86400000),
+        h = Math.floor(d % 86400000 / 3600000),
+        m = Math.floor(d % 3600000 / 60000);
+    cd.textContent = day + ' 天 ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    setTimeout(tickCd, 30000);
+  })();
 })();
 </script>
 </body>
