@@ -111,6 +111,33 @@ section{padding:70px 0;position:relative}
 .badge{display:inline-block;font:700 12px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--amber)}
 .badge.s{color:#1a1206;background:var(--amber);border-color:transparent}
 .badge.a{color:var(--mint);border-color:rgba(126,224,184,.5)}
+/* 10.9.49 · 可玩关卡 */
+.demo{padding:20px}
+.demo-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-start}
+.demo .order{display:flex;flex-direction:column;gap:3px}
+.demo .order b{font-size:17px}
+.demo .order .who{font:500 11px/1.4 var(--mono);color:var(--paper2);letter-spacing:.04em}
+.demo .order .tags{font:500 11.5px/1.4 var(--mono);color:var(--mint)}
+.demo-steps{display:flex;gap:6px;flex-wrap:wrap}
+.demo-steps i{font:500 11px/1 var(--mono);font-style:normal;padding:6px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--paper2)}
+.demo-steps i.on{color:#1a1206;background:var(--amber);border-color:transparent;font-weight:700}
+.demo-steps i.done{color:var(--mint);border-color:rgba(126,224,184,.45)}
+.demo-body{padding-top:6px}
+.demo .hint{font-size:13px;color:var(--paper2);margin:0 0 12px}
+.demo .hint span{color:var(--amber);font:500 12px/1 var(--mono)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips button{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--paper);border-radius:12px;padding:12px 14px;font:600 14px/1.2 var(--sans);cursor:pointer;transition:transform .15s,border-color .15s,background .15s;min-height:44px;min-width:96px}
+.chips button:hover{transform:translateY(-2px)}
+.chips button.on{background:rgba(255,179,71,.16);border-color:var(--amber);color:#ffe3b8}
+.chips button.bad{animation:shake .3s}
+.chips.prep button{min-width:120px}
+.plate-ring{width:180px;height:180px;margin:8px auto 14px;position:relative;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,179,71,.12),transparent 65%)}
+.plate-ring .ring-line{position:absolute;inset:0;border-radius:50%;border:2px solid var(--amber);opacity:.85}
+.plate-ring .ring-core{width:26px;height:26px;border-radius:50%;background:var(--amber);box-shadow:0 0 22px var(--amber);opacity:.9}
+.result-line{font-size:16px;line-height:1.6}
+.result-sub{font-size:13.5px;color:var(--paper2);margin-top:8px;line-height:1.7}
+.result-sub b{color:var(--amber)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .code-sec{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12))}
 .code-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
 .term{position:relative;border:1px solid rgba(126,224,184,.22);border-radius:14px;background:#07090a;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(126,224,184,.05);overflow:hidden;min-height:420px}
@@ -265,19 +292,57 @@ footer{padding:44px 0 64px;border-top:1px solid var(--line2);color:var(--paper2)
 
 <section id="trial">
   <div class="wrap">
-    <div class="sec-head reveal"><div><div class="eyebrow">TRY IT · 网页版</div><h2>试炒一锅</h2></div><div class="line"></div></div>
-    <div class="trial reveal">
-      <div class="trial-top"><div><b>青椒肉丝</b> <span class="small muted">· 微辣 · 少油 · 赶时间</span></div><div class="small muted" id="trialCount">第 1 锅</div></div>
-      <div class="heat-track">
-        <div class="heat"><div class="zone" title="安全区"></div><div class="needle" id="needle"></div></div>
-        <div class="heat-labels"><span>生</span><span>刚好</span><span>糊</span></div>
+    <div class="sec-head reveal"><div><div class="eyebrow">PLAYABLE DEMO · v0.1</div><h2>试玩一关：一锅四步</h2></div><div class="line"></div></div>
+    <div class="trial demo reveal" id="demo" data-demo-step="idle">
+      <div class="demo-top">
+        <div class="order">
+          <span class="who" id="demoGuest">客人 · 高二（3）班</span>
+          <b id="demoDish">青椒肉丝</b>
+          <span class="tags" id="demoTags">微辣 · 少油 · 赶时间</span>
+        </div>
+        <div class="demo-steps" id="demoSteps">
+          <i data-s="prep">1 备菜</i><i data-s="heat">2 火候</i><i data-s="season">3 调味</i><i data-s="plate">4 装盘</i>
+        </div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn" id="trialBtn" type="button">下锅（空格也行）</button>
-        <button class="btn ghost" id="trialReset" type="button">重来</button>
+
+      <div class="demo-body" data-step="prep">
+        <p class="hint">按顺序点：先洗后切、先荤后素。<span id="prepTip">0/4</span></p>
+        <div class="chips prep" id="prepChips"></div>
       </div>
-      <div class="fire-result" id="fireResult" aria-live="polite">点「下锅」，在绿色安全区停住 —— 看你能不能炒出 S。</div>
+
+      <div class="demo-body" data-step="heat" hidden>
+        <div class="heat-track">
+          <div class="heat"><div class="zone" title="安全区"></div><div class="needle" id="needle"></div></div>
+          <div class="heat-labels"><span>生</span><span>刚好</span><span>糊</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn" id="trialBtn" type="button">下锅（空格）</button>
+        </div>
+        <div class="fire-result" id="fireResult">在绿色安全区停住 —— 差得越少，这锅越值钱。</div>
+      </div>
+
+      <div class="demo-body" data-step="season" hidden>
+        <p class="hint">这单要「微辣、少油」：选对调料，别多别少 <span id="seasonTip">（0/3）</span></p>
+        <div class="chips" id="seasonChips"></div>
+        <button class="btn" id="seasonDone" type="button" style="margin-top:14px">调好了，起锅</button>
+      </div>
+
+      <div class="demo-body" data-step="plate" hidden>
+        <p class="hint">颠勺收汁：光圈缩到中心时按下 <span id="plateTip">（空格也行）</span></p>
+        <div class="plate-ring" id="plateRing"><div class="ring-line"></div><div class="ring-core"></div></div>
+        <button class="btn" id="plateBtn" type="button">收汁！</button>
+      </div>
+
+      <div class="demo-body" data-step="result" hidden>
+        <div class="result-line" id="demoResult" aria-live="polite"></div>
+        <div class="result-sub" id="demoSub"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="demoAgain" type="button">再来一锅</button>
+          <button class="btn ghost" id="demoNext" type="button">换一道菜</button>
+        </div>
+      </div>
     </div>
+    <p class="small muted reveal" style="margin-top:14px">这一关是真能玩的：备菜顺序、火候停针、调料取舍、收汁时机，四步都会算进评级；最高评价存在你这台设备上，不上传。</p>
   </div>
 </section>
 
@@ -466,57 +531,293 @@ footer{padding:44px 0 64px;border-top:1px solid var(--line2);color:var(--paper2)
     stage.addEventListener('mouseleave', function(){ wok.style.transform = ''; });
   }
 
-  /* 火候小游戏 */
-  var needle = document.getElementById('needle'),
-      btn = document.getElementById('trialBtn'),
-      resetBtn = document.getElementById('trialReset'),
-      resEl = document.getElementById('fireResult'),
-      countEl = document.getElementById('trialCount'),
-      pos = 0, dir = 1, raf = 0, running = false, plays = 0, speed = .9;
+  /* ---------------- 可玩关卡：一锅四步 ---------------- */
+  var DEMO_DISHES = [
+    { id: 'pepper-pork', dish: '青椒肉丝', who: '客人 · 高二（3）班 陈屿', tags: '微辣 · 少油 · 赶时间',
+      prep: [['wash', '洗青椒'], ['meat', '切肉丝'], ['cut', '切青椒'], ['heat', '热锅下油']],
+      season: ['salt', 'soy', 'chili'], hot: [63, 75], plate: 6,
+      win: '这锅有锅气，青椒还是脆的。' },
+    { id: 'tomato-egg', dish: '番茄炒蛋', who: '客人 · 高二（1）班 林晚', tags: '酸甜 · 多汁 · 不要葱',
+      prep: [['wash', '洗番茄'], ['egg', '打蛋液'], ['cut', '切番茄'], ['heat', '热锅下油']],
+      season: ['salt', 'soy', 'vinegar'], hot: [58, 70], plate: 7,
+      win: '蛋嫩、汁多，拌饭正好。' },
+    { id: 'egg-rice', dish: '扬州炒饭', who: '客人 · 食堂窗口 老王', tags: '大火 · 粒粒分明 · 加蛋',
+      prep: [['wash', '洗葱'], ['egg', '打蛋液'], ['rice', '备冷饭'], ['heat', '热锅下油']],
+      season: ['salt', 'soy'], hot: [70, 84], plate: 5,
+      win: '火够旺，米粒在锅里跳。' }
+  ];
+  var DEMO_SEASON = [['salt', '盐'], ['soy', '生抽'], ['chili', '辣椒'], ['vinegar', '醋']];
+  var DEMO_KEY = 'xz_cook_demo_v1';
 
-  function loop(){
-    pos += dir * speed;
-    if (pos >= 100) { pos = 100; dir = -1; }
-    if (pos <= 0) { pos = 0; dir = 1; }
-    needle.style.left = pos + '%';
-    raf = requestAnimationFrame(loop);
+  var demoEl = {
+    root: document.getElementById('demo'),
+    guest: document.getElementById('demoGuest'),
+    dish: document.getElementById('demoDish'),
+    tags: document.getElementById('demoTags'),
+    steps: document.getElementById('demoSteps'),
+    prepChips: document.getElementById('prepChips'),
+    prepTip: document.getElementById('prepTip'),
+    seasonChips: document.getElementById('seasonChips'),
+    seasonTip: document.getElementById('seasonTip'),
+    seasonDone: document.getElementById('seasonDone'),
+    needle: document.getElementById('needle'),
+    trialBtn: document.getElementById('trialBtn'),
+    fireResult: document.getElementById('fireResult'),
+    plateRing: document.getElementById('plateRing'),
+    plateBtn: document.getElementById('plateBtn'),
+    plateTip: document.getElementById('plateTip'),
+    result: document.getElementById('demoResult'),
+    sub: document.getElementById('demoSub'),
+    again: document.getElementById('demoAgain'),
+    next: document.getElementById('demoNext'),
+    bodies: document.querySelectorAll('#demo .demo-body')
+  };
+
+  var demo = {
+    idx: 0, step: 'idle', prepAt: 0, wrong: 0, heat: 0, picked: [], plateErr: 99,
+    raf: 0, plateRaf: 0, pos: 0, running: false, speed: .9
+  };
+
+  function demoStore(){ try { return JSON.parse(localStorage.getItem(DEMO_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function demoSave(o){ try { localStorage.setItem(DEMO_KEY, JSON.stringify(o)); } catch (e) {} }
+
+  function demoStep(step){
+    demo.step = step;
+    demoEl.root.setAttribute('data-demo-step', step);
+    for (var i = 0; i < demoEl.bodies.length; i++) {
+      var b = demoEl.bodies[i];
+      b.hidden = b.getAttribute('data-step') !== step;
+    }
+    var order = ['prep', 'heat', 'season', 'plate', 'result'];
+    var at = order.indexOf(step);
+    for (var j = 0; j < demoEl.steps.children.length; j++) {
+      var it = demoEl.steps.children[j], k = order.indexOf(it.getAttribute('data-s'));
+      it.className = k === at ? 'on' : (k < at ? 'done' : '');
+    }
   }
-  function judge(v){
-    var grade, txt, cls = '';
-    if (v >= 63 && v <= 75) { grade = 'S'; txt = '完美锅气！这一锅能进菜单。'; cls = 's'; }
-    else if (v >= 55 && v <= 83) { grade = 'A'; txt = '火候不错，客人会点头。'; cls = 'a'; }
-    else if (v >= 43 && v <= 91) { grade = 'B'; txt = '能吃，但差点意思。'; }
-    else if (v < 22) { grade = 'C'; txt = '太生了，还在锅里蹦。'; }
-    else { grade = 'C'; txt = '糊了。下次早半秒。'; }
-    resEl.innerHTML = '<span class="badge ' + cls + '">' + grade + '</span> &nbsp;' + txt +
-      ' <span class="muted small">（' + Math.round(v) + '% 火候）</span>';
+
+  function renderPrep(){
+    var d = DEMO_DISHES[demo.idx];
+    demoEl.prepChips.innerHTML = '';
+    // 打乱展示顺序，但正确顺序由 dish.prep 决定
+    var list = d.prep.slice();
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = list[i]; list[i] = list[j]; list[j] = t; }
+    list.forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = pair[1]; b.setAttribute('data-act', pair[0]);
+      b.addEventListener('click', function(){ tapPrep(pair[0], b); });
+      demoEl.prepChips.appendChild(b);
+    });
+    demoEl.prepTip.textContent = '0/' + d.prep.length;
   }
-  function stopAndJudge(){
-    running = false; cancelAnimationFrame(raf);
-    btn.textContent = '再炒一锅';
-    judge(pos);
+
+  function tapPrep(act, btn){
+    if (demo.step !== 'prep') return;
+    var d = DEMO_DISHES[demo.idx];
+    var want = d.prep[demo.prepAt];
+    if (want && act === want[0]) {
+      demo.prepAt++;
+      btn.classList.add('on'); btn.disabled = true;
+      demoEl.prepTip.textContent = demo.prepAt + '/' + d.prep.length;
+      if (demo.prepAt >= d.prep.length) startHeat();
+    } else {
+      demo.wrong++;
+      btn.classList.add('bad');
+      setTimeout(function(){ btn.classList.remove('bad'); }, 320);
+      demoEl.prepTip.textContent = demo.prepAt + '/' + d.prep.length + ' · 顺序错了 ' + demo.wrong + ' 次';
+    }
   }
-  function start(){
-    if (running) { stopAndJudge(); return; }
-    if (reduce) { plays++; countEl.textContent = '第 ' + plays + ' 锅'; judge(66 + Math.random() * 6); return; }
-    running = true; plays++; countEl.textContent = '第 ' + plays + ' 锅';
-    btn.textContent = '停！（空格）';
-    resEl.textContent = '盯着绿色区域……';
-    speed = .75 + Math.random() * .55;
-    loop();
+
+  function startHeat(){
+    demoStep('heat');
+    demo.needle.style.left = '0%';
+    demo.trialBtn.textContent = '下锅（空格）';
+    demoEl.fireResult.textContent = '盯着绿色区域，别早也别晚。';
+    demo.pos = 0;
   }
-  btn.addEventListener('click', start);
-  resetBtn.addEventListener('click', function(){
-    running = false; cancelAnimationFrame(raf);
-    pos = 0; dir = 1; needle.style.left = '0%'; btn.textContent = '下锅（空格也行）';
-    resEl.textContent = '重来一锅。点「下锅」，在绿色安全区停住。';
-  });
+
+  function heatLoop(){
+    demo.pos += (demo.pos >= 100 ? -1 : (demo.pos <= 0 ? 1 : 0)) * demo.speed;
+    if (demo.pos >= 100) demo.speed = -Math.abs(demo.speed);
+    if (demo.pos <= 0) demo.speed = Math.abs(demo.speed);
+    demoEl.needle.style.left = demo.pos + '%';
+    demo.raf = requestAnimationFrame(heatLoop);
+  }
+
+  function heatScore(v){
+    if (v >= 63 && v <= 75) return 100;
+    if (v >= 55 && v <= 83) return 84;
+    if (v >= 43 && v <= 91) return 68;
+    return v < 43 ? 46 : 38;
+  }
+
+  function stopHeat(v){
+    cancelAnimationFrame(demo.raf); demo.running = false;
+    demo.heat = typeof v === 'number' ? v : demo.pos;
+    var sc = heatScore(demo.heat);
+    demo.heatLabel = sc === 100 ? '刚好' : (sc === 84 ? '差一点' : (demo.heat < 55 ? '偏生' : '偏糊'));
+    demoEl.trialBtn.textContent = '下锅（空格）';
+    try { renderSeason(); }
+    catch (err) { window.__demoErr = String((err && err.message) || err); }
+  }
+
+  function toggleHeat(){
+    if (demo.step !== 'heat') return;
+    if (!demo.running) {
+      demo.running = true; demo.pos = 0; demo.speed = .75 + Math.random() * .55;
+      demo.trialBtn.textContent = '停！（空格）';
+      demoEl.fireResult.textContent = '盯着绿色区域……';
+      heatLoop();
+    } else {
+      stopHeat();
+    }
+  }
+
+  function renderSeason(){
+    demoStep('season');
+    var d = DEMO_DISHES[demo.idx];
+    demo.picked = [];
+    demoEl.seasonChips.innerHTML = '';
+    DEMO_SEASON.forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = pair[1]; b.setAttribute('data-s', pair[0]);
+      b.addEventListener('click', function(){ toggleSeason(pair[0], b); });
+      demoEl.seasonChips.appendChild(b);
+    });
+    demoEl.seasonTip.textContent = '火候 ' + Math.round(demo.heat) + '% · ' + (demo.heatLabel || '') + ' · 已选 0/' + d.season.length;
+  }
+
+  function toggleSeason(id, btn){
+    if (demo.step !== 'season') return;
+    var at = demo.picked.indexOf(id);
+    if (at >= 0) { demo.picked.splice(at, 1); btn.classList.remove('on'); }
+    else { demo.picked.push(id); btn.classList.add('on'); }
+    demoEl.seasonTip.textContent = '已选 ' + demo.picked.length + '/' + DEMO_DISHES[demo.idx].season.length;
+  }
+
+  function seasonScore(){
+    var need = DEMO_DISHES[demo.idx].season, p = demo.picked;
+    var missing = need.filter(function(x){ return p.indexOf(x) < 0; });
+    var extra = p.filter(function(x){ return need.indexOf(x) < 0; });
+    var sc = 100 - missing.length * 25 - extra.length * 25;
+    // 「少油」单：多放醋最压味
+    if (extra.indexOf('vinegar') >= 0) sc -= 10;
+    return { sc: Math.max(0, sc), missing: missing, extra: extra };
+  }
+
+  function startPlate(){
+    demoStep('plate');
+    demo.plateErr = 99;
+    var pos = 100, t0 = performance.now(), dur = 1150;
+    function tick(now){
+      var k = Math.min(1, (now - t0) / dur);
+      pos = 100 - k * 100;
+      var s = .35 + (pos / 100) * .95;
+      demoEl.plateRing.querySelector('.ring-line').style.transform = 'scale(' + s.toFixed(3) + ')';
+      demoEl.plateRing.setAttribute('data-pos', Math.round(pos));
+      if (k < 1) demo.plateRaf = requestAnimationFrame(tick);
+      else { demo.plateErr = 99; finish(99); }
+    }
+    demo.plateRaf = requestAnimationFrame(tick);
+  }
+
+  function doPlate(){
+    if (demo.step !== 'plate') return;
+    cancelAnimationFrame(demo.plateRaf);
+    var pos = Number(demoEl.plateRing.getAttribute('data-pos') || 0);
+    var err = Math.abs(pos - 50);
+    demo.plateErr = err;
+    finish(err);
+  }
+
+  function plateScore(err){
+    if (err <= 6) return 100;
+    if (err <= 14) return 82;
+    if (err <= 26) return 60;
+    return err >= 99 ? 30 : 42;
+  }
+
+  function gradeOf(total){
+    return total >= 90 ? 'S' : total >= 78 ? 'A' : total >= 62 ? 'B' : 'C';
+  }
+
+  function finish(err){
+    var d = DEMO_DISHES[demo.idx];
+    var prepSc = Math.max(20, 100 - demo.wrong * 18);
+    var heatSc = heatScore(demo.heat);
+    var ss = seasonScore();
+    var plateSc = plateScore(typeof err === 'number' ? err : demo.plateErr);
+    var total = Math.round(prepSc * .2 + heatSc * .35 + ss.sc * .3 + plateSc * .15);
+    var g = gradeOf(total);
+    demo.step = 'result';
+    var store = demoStore();
+    store.best = store.best || {}; store.plays = (store.plays || 0) + 1;
+    var prev = store.best[d.id];
+    if (!prev || 'SABC'.indexOf(g) < 'SABC'.indexOf(prev)) store.best[d.id] = g;
+    demoSave(store);
+
+    demoStep('result');
+    demoEl.result.innerHTML = '<span class="badge ' + (g === 'S' ? 's' : g === 'A' ? 'a' : '') + '">' + g + '</span> ' +
+      (g === 'S' ? d.win : g === 'A' ? '像样的一盘，客人会记住。' : g === 'B' ? '能吃，但离菜单还差一口气。' : '这盘先别端出去。') +
+      ' <span class="muted small">（' + total + ' 分）</span>';
+
+    var lacks = [];
+    if (demo.wrong) lacks.push('备菜顺序错了 <b>' + demo.wrong + '</b> 次，慢了 ' + (demo.wrong * 2) + ' 秒');
+    if (heatSc < 84) lacks.push(demo.heat < 55 ? '火候偏生（' + Math.round(demo.heat) + '%）' : '火候过了（' + Math.round(demo.heat) + '%）');
+    if (ss.missing.length) lacks.push('少放了 <b>' + ss.missing.map(seasonLabel).join('、') + '</b>');
+    if (ss.extra.length) lacks.push('多放了 <b>' + ss.extra.map(seasonLabel).join('、') + '</b>');
+    if (plateSc < 82) lacks.push(err >= 99 ? '收汁时手慢了，汁收干' : '收汁时机偏了 ' + Math.round(err) + '%');
+    demoEl.sub.innerHTML =
+      '<div>备菜 ' + prepSc + ' · 火候 ' + heatSc + ' · 调味 ' + ss.sc + ' · 装盘 ' + plateSc + '</div>' +
+      (lacks.length ? '<div>复盘：' + lacks.join('；') + '</div>' : '<div>四项都稳，这一锅可以端给客人。</div>') +
+      '<div>本机记录：' + (store.best[d.id] || g) + ' · 已炒 ' + store.plays + ' 锅</div>';
+    demoEl.next.textContent = '换一道菜 →';
+  }
+
+  function seasonLabel(id){
+    for (var i = 0; i < DEMO_SEASON.length; i++) if (DEMO_SEASON[i][0] === id) return DEMO_SEASON[i][1];
+    return id;
+  }
+
+  function startDemo(idx){
+    demo.idx = typeof idx === 'number' ? idx : demo.idx;
+    demo.wrong = 0; demo.prepAt = 0; demo.heat = 0; demo.picked = []; demo.plateErr = 99;
+    cancelAnimationFrame(demo.raf); cancelAnimationFrame(demo.plateRaf); demo.running = false;
+    var d = DEMO_DISHES[demo.idx];
+    demoEl.guest.textContent = d.who;
+    demoEl.dish.textContent = d.dish;
+    demoEl.tags.textContent = d.tags;
+    demoStep('prep');
+    renderPrep();
+  }
+
+  demoEl.seasonDone.addEventListener('click', function(){ startPlate(); });
+  demoEl.plateBtn.addEventListener('click', doPlate);
+  demoEl.trialBtn.addEventListener('click', toggleHeat);
+  demoEl.again.addEventListener('click', function(){ startDemo(demo.idx); });
+  demoEl.next.addEventListener('click', function(){ startDemo((demo.idx + 1) % DEMO_DISHES.length); });
   document.addEventListener('keydown', function(e){
     if (e.code !== 'Space') return;
-    if (/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target && e.target.tagName) || '')) return;
+    if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) return;
     var t = document.getElementById('trial'), r = t.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) { e.preventDefault(); start(); }
+    if (r.top > innerHeight || r.bottom < 0) return;
+    if (demo.step === 'heat') { e.preventDefault(); toggleHeat(); }
+    else if (demo.step === 'plate') { e.preventDefault(); doPlate(); }
   });
+
+  startDemo(0);
+  window.__cookDemo = {
+    dishes: DEMO_DISHES, state: demo,
+    startDish: startDemo,
+    tapPrep: function(act){ var b = demoEl.prepChips.querySelector('[data-act="' + act + '"]'); if (b) b.click(); },
+    stopHeat: stopHeat,
+    toggleSeason: function(id){ var b = demoEl.seasonChips.querySelector('[data-s="' + id + '"]'); if (b) b.click(); },
+    seasonDone: function(){ demoEl.seasonDone.click(); },
+    plate: doPlate,
+    plateAt: function(pos){ demoEl.plateRing.setAttribute('data-pos', String(pos)); cancelAnimationFrame(demo.plateRaf); finish(Math.abs(pos - 50)); },
+    finishEarly: function(err){ cancelAnimationFrame(demo.plateRaf); finish(err); },
+    reset: function(){ startDemo(demo.idx); }
+  };
 
   /* 代码终端 */
   var LINES = [
